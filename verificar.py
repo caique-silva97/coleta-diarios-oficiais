@@ -19,10 +19,10 @@ def camada_reconciliacao(edicoes, inventario, erros):
             erros.append(f"item sem destino: {item['url']}")
         if item["destino"] == "falha":
             erros.append(f"falha na coleta: {item['url']} ({item.get('motivo')})")
-        for url in urls_coletadas - urls_dados:
-            erros.append(f"inventário diz 'coletado, mas não está nos dados: {url}")
-        for url in urls_dados - urls_coletadas:
-            erros.append(f"está nos dados, mas não aparece como 'coletado' no inventário: {url}")
+    for url in urls_coletadas - urls_dados:
+        erros.append(f"inventário diz 'coletado', mas não está nos dados: {url}")
+    for url in urls_dados - urls_coletadas:
+        erros.append(f"está nos dados, mas não aparece como 'coletado' no inventário: {url}")
 
 
 def numeros_normais(registros, fonte):
@@ -72,7 +72,7 @@ def camada_registros(edicoes, inicio, fim, erros, avisos):
     for e in edicoes:
         rotulo = f"{e['fonte']} {e['numero']}"
         if e["tipo"] not in ("normal", "extra", "suplemento"):
-            erros.append(f"{rotulo}: tipo desconhecido em '{e[titulo_fonte]}'")
+            erros.append(f"{rotulo}: tipo desconhecido em '{e['titulo_fonte']}'")
         if not inicio <= e["data_publicacao"] <= fim:
             erros.append(f"{rotulo}: data {e['data_publicacao']} fora do intervalo")
         if datetime.fromisoformat(e["coletado_em"]).tzinfo is None:
@@ -109,7 +109,7 @@ def camada_texto(edicoes, erros, avisos):
             erros.append(f"{rotulo}: o texto tem {len(paginas)} páginas, o PDF tem {e['paginas']}")
         nota = legibilidade(e["texto"])
         if nota < LIMITE_LEGIVEL:
-            erros.append(f"{rotulo}: documento ilegível (nota {nota: .2f})")
+            erros.append(f"{rotulo}: documento ilegível (nota {nota:.2f})")
         revisar = [n + 1 for n, p in enumerate(paginas) if pagina_suspeita(p)]
         if revisar:
             avisos.append(f"{rotulo}: páginas para revisão manual: {revisar}")
