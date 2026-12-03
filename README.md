@@ -5,13 +5,19 @@
 - **Formato: JSONL**, uma edição por linha: legível, com diff limpo no Git e sem dependências. Em dados/: edições, inventário (tudo o que a fonte listou, com destino) e resumo da coleta.
 - **Tipos:** Fortaleza 18242s e Macapá 5223-A → suplemento (nos casos vistos, páginas acrescentadas à edição do dia). Nenhuma "extra" nas duas fontes; na janela, só edições normais. Outro formato faz a verificação falhar.
 
-## Como rodar:
-- Requisitos Python 3.10+; Tesseract 5 com o idioma "por", no PATH.
-- pip install -r requirements.txt
-- python coletar.py --inicio 2026-09-30 --fim 2026-11-28
-- python verificar.py
-- Reexecutar não duplica e a primeira coleta leva 2h(OCR de Macapá); depois, minutos (cache em pdfs/).
-- verificar.py lê dados/ e sai com código 1 se encontrar problema.
+### Como rodar
+
+Com Docker:
+
+```
+docker compose build
+docker compose run --rm coleta coletar.py --inicio 2026-09-30 --fim 2026-11-28
+docker compose run --rm coleta
+```
+
+Sem Docker: Python 3.10+ e Tesseract 5 com o idioma `por` no PATH; `pip install -r requirements.txt`, `python coletar.py ...` e `python verificar.py`.
+
+A primeira coleta leva ~2 h (OCR); depois, minutos (cache em `pdfs/`). Reexecutar não duplica. O `verificar.py` lê só `dados/` e sai com código 1 se encontrar problema.
 
 ## Como cada fonte funciona:
 - **MACAPÁ**: 
@@ -23,6 +29,7 @@
 - **FORTALEZA**:
 - API JSON paginada (POST /api/search), com totalItems confiável. Texto nativo, sem OCR.
 - A API pede 5 s entre buscas para não exigir captcha; uso 6 s.
+- A API só responde por IPv6 (o IPv4 aceita a conexão e não responde). O `compose.yaml` cria uma rede com IPv6, e o `Dockerfile` faz o contêiner preferir o IPv6.
 - Uploads duplicados na fonte (18434-t, 18438 (1)) com o mesmo SHA-256: guardo um e registro o descarte.
 
 ## Como sei que não faltou nenhuma edição
@@ -46,7 +53,7 @@ Para provar que a verificação funciona, quebrei os dados de 6 jeitos (edição
 ## O que quebraria primeiro se a fonte mudasse
 
 - Macapá: uma atualização do Livewire (formato do snapshot, nomes changeYear/setMonth) ou do padrão do título, a listagem quebra.
-- Fortaleza: mudança na API (/api/search), captcha passando a ser exigido ou mudando o intervalo entre as buscas(o coletor para; não contorna).
+- Fortaleza: mudança na API (/api/search), captcha passando a ser exigido ou mudando o intervalo entre as buscas(o coletor para; não contorna), perda do IPv6 da fonte.
 
 ## A parte mais frágil do código
 
