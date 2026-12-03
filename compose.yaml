@@ -1,0 +1,12 @@
+services:
+  coleta:
+    build: .
+    volumes:
+      - ./dados:/app/dados
+      - ./pdfs:/app/pdfs
+    networks:
+      - ipv6
+
+networks:
+  ipv6:
+    enable_ipv6: true

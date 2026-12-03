@@ -21,7 +21,7 @@ PASTA_PDF = Path("pdfs")
 #macapa
 URL_MACAPA = "https://macapa.ap.gov.br/diarios-oficiais/"
 URL_LIVEWIRE = "https://macapa.ap.gov.br/livewire/update"
-SESSAO = requests.Session() 
+
 
 LIMITE_LEGIVEL = 0.15 # calibrado calibrado em 27/11: texto bom >= 0,20; lixo de OCR <= 0,11
 TAMANHO_MINIMO = 200 # caracteres; abaixo disso, a proporção de palavras comuns não é confiável

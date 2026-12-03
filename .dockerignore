@@ -1,0 +1,6 @@
+.venv/
+pdfs/
+.git/
+__pycache__/
+dados_teste/
+pdfs_teste/
