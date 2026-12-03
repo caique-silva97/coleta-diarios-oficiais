@@ -115,7 +115,7 @@ def pagina_boa(texto):
 
 def ocr_pagina(pagina):
     texto= ocr(pagina)
-    if pagina_boa(texto) >= LIMITE_LEGIVEL:
+    if pagina_boa(texto):
         return texto
     for giro in (90, 270, 180):
         pagina.set_rotation(giro)
@@ -222,7 +222,7 @@ def processar(inventario):
         except Exception as erro:
             item["destino"], item["motivo"] = "falha", str(erro)
             continue
-        chave = (item["destino"], item["numero"], item["tipo"], sha)
+        chave = (item["fonte"], item["numero"], item["tipo"], sha)
         if chave in vistos:
             item["destino"], item["motivo"] = "duplicata", f"conteúdo idêntico a {vistos[chave]}"
             continue
